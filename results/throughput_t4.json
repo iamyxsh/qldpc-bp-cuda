@@ -1,0 +1,110 @@
+[
+  {
+    "backend": "cpu",
+    "device": "cpu, one thread",
+    "batch": 1,
+    "decode_seconds": 4.52e-06,
+    "shots_per_second": 221238.93805309734,
+    "total_seconds": null,
+    "matches_reference": true
+  },
+  {
+    "backend": "cuda",
+    "device": "Tesla T4",
+    "batch": 1,
+    "decode_seconds": 0.000287732,
+    "shots_per_second": 3475.4563274157895,
+    "total_seconds": 0.002000767,
+    "matches_reference": true
+  },
+  {
+    "backend": "ldpc",
+    "device": "cpu, one thread, one Python call per shot",
+    "batch": 1,
+    "decode_seconds": 0.0003794579999976122,
+    "shots_per_second": 2635.3377712587235,
+    "total_seconds": null,
+    "matches_reference": null
+  },
+  {
+    "backend": "cpu",
+    "device": "cpu, one thread",
+    "batch": 100,
+    "decode_seconds": 0.000328842,
+    "shots_per_second": 304097.4084818849,
+    "total_seconds": null,
+    "matches_reference": true
+  },
+  {
+    "backend": "cuda",
+    "device": "Tesla T4",
+    "batch": 100,
+    "decode_seconds": 0.000902615,
+    "shots_per_second": 110789.2069154623,
+    "total_seconds": 0.00569952,
+    "matches_reference": true
+  },
+  {
+    "backend": "ldpc",
+    "device": "cpu, one thread, one Python call per shot",
+    "batch": 100,
+    "decode_seconds": 0.001673901999993177,
+    "shots_per_second": 59740.65387364828,
+    "total_seconds": null,
+    "matches_reference": null
+  },
+  {
+    "backend": "cpu",
+    "device": "cpu, one thread",
+    "batch": 10000,
+    "decode_seconds": 0.038895081,
+    "shots_per_second": 257101.9199060159,
+    "total_seconds": null,
+    "matches_reference": true
+  },
+  {
+    "backend": "cuda",
+    "device": "Tesla T4",
+    "batch": 10000,
+    "decode_seconds": 0.010220025,
+    "shots_per_second": 978471.1876927894,
+    "total_seconds": 0.062489094,
+    "matches_reference": true
+  },
+  {
+    "backend": "ldpc",
+    "device": "cpu, one thread, one Python call per shot",
+    "batch": 10000,
+    "decode_seconds": 0.10331256399999234,
+    "shots_per_second": 96793.64844725703,
+    "total_seconds": null,
+    "matches_reference": null
+  },
+  {
+    "backend": "cpu",
+    "device": "cpu, one thread",
+    "batch": 100000,
+    "decode_seconds": 0.394211428,
+    "shots_per_second": 253670.98185697448,
+    "total_seconds": null,
+    "matches_reference": true
+  },
+  {
+    "backend": "cuda",
+    "device": "Tesla T4",
+    "batch": 100000,
+    "decode_seconds": 0.081002564,
+    "shots_per_second": 1234528.8230629342,
+    "total_seconds": 0.507561532,
+    "matches_reference": true
+  },
+  {
+    "backend": "ldpc",
+    "device": "cpu, one thread, one Python call per shot",
+    "batch": 100000,
+    "decode_seconds": 1.041708583000002,
+    "shots_per_second": 95996.13714615983,
+    "total_seconds": null,
+    "matches_reference": null
+  }
+]

@@ -13,8 +13,8 @@ possible optimization. This repo takes that step on two small codes and measures
 | --- | --- |
 | [[13,1,3]] and [[72,12,6]] codes, NumPy reference decoders | done, tested |
 | C++ core, CPU build | bit-identical to the reference on every shot compared (32,000 in the tests, 110,101 in the timing run) |
-| CUDA driver | compiles with nvcc 12.4, **not run on a GPU yet** |
-| GPU numbers, circuit-level noise, running inside Backline | not done |
+| CUDA driver | run on a Tesla T4 with nvcc 13.0, bit-identical to the reference on every shot compared (up to 100,000 a batch) |
+| Circuit-level noise, running inside Backline | not done |
 
 ## Results
 
@@ -81,6 +81,22 @@ Counts and 95% intervals for every cell are in `results/monte_carlo.json`.
 
 This is throughput, not the latency of one shot.
 
+### Throughput, GPU
+
+Same code and settings on a free Colab machine: Tesla T4, CUDA 13.0, one thread of a 2.0 GHz Xeon.
+Best of 5 passes. GPU times cover the kernel only, without the copies to and from the device.
+
+| Batch | CUDA, shots per second | C++ core, one CPU thread |
+| --- | --- | --- |
+| 1 | 3,500 | 221,000 |
+| 100 | 111,000 | 304,000 |
+| 10,000 | 978,000 | 257,000 |
+| 100,000 | 1,235,000 | 254,000 |
+
+- At a batch of 100,000 the T4 is 4.9 times one CPU thread. The CPU is ahead at 100 shots, the
+  GPU at 10,000.
+- Every row is in `results/throughput_t4.json`.
+
 ## Run
 
 ```bash
@@ -115,9 +131,8 @@ times it.
 
 ## Next
 
-1. Run the CUDA driver: shots per second against batch size, and the batch size where the GPU
-   overtakes the CPU. The per-shot scratch is shot-major today; measure an edge-major layout,
-   where a warp's reads coalesce.
+1. The per-shot scratch is shot-major today; measure an edge-major layout, where a warp's reads
+   coalesce.
 2. Circuit-level noise from a Stim detector error model.
 3. A GPU post-processing step for shots that do not converge.
 
